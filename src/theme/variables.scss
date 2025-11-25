@@ -1,0 +1,88 @@
+:root {
+  /** PRIMARY **/
+  --ion-color-primary: #10b981;
+  --ion-color-primary-rgb: 16, 185, 129;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #0e9f71;
+  --ion-color-primary-tint: #27c694;
+
+  /** SECONDARY **/
+  --ion-color-secondary: #34d399;
+  --ion-color-secondary-rgb: 52, 211, 153;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #2bb98a;
+  --ion-color-secondary-tint: #4adaab;
+
+  /** SUCCESS **/
+  --ion-color-success: #0f766e;
+  --ion-color-success-rgb: 15, 118, 110;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-success-contrast-rgb: 255, 255, 255;
+  --ion-color-success-shade: #0c625c;
+  --ion-color-success-tint: #27867e;
+
+  /** WARNING **/
+  --ion-color-warning: #f59e0b;
+  --ion-color-danger: #ef4444;
+
+  /** BACKGROUND **/
+  --ion-background-color: #f8fafc;
+  --ion-background-color-rgb: 248, 250, 252;
+
+  /** TEXT DEFAULT **/
+  --ion-text-color: #0f172a;
+  --ion-text-color-rgb: 15, 23, 42;
+
+  /** RADIUS **/
+  --border-radius-sm: 8px;
+  --border-radius-md: 14px;
+  --border-radius-lg: 20px;
+  --border-radius-xl: 28px;
+
+  /** SHADOWS **/
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.12);
+  --shadow-md: 0 4px 8px rgba(0,0,0,0.15);
+  --shadow-lg: 0 12px 20px rgba(0,0,0,0.18);
+}
+
+/** DARK MODE **/
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ion-background-color: #0b1311;
+    --ion-text-color: #e2f7f2;
+
+    --ion-color-primary: #14b68d;
+    --ion-color-primary-tint: #31c59d;
+
+    --ion-item-background: #11211d;
+    --ion-card-background: #11211d;
+    --ion-toolbar-background: #0d1a17;
+  }
+}
+
+/* CARDS GLOBALES */
+ion-card {
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--shadow-md);
+  margin: 14px;
+}
+
+/* INPUTS */
+ion-item {
+  --border-radius: var(--border-radius-md);
+  --padding-start: 16px;
+  --inner-padding-end: 16px;
+  margin-bottom: 12px;
+  --background: #ffffff;
+}
+
+/* BOTONES */
+ion-button {
+  --border-radius: var(--border-radius-md);
+  height: 48px;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0.3px;
+}

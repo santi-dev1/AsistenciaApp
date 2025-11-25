@@ -1,0 +1,123 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-title>Panel de Asistencia</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="logout()">
+        <ion-icon slot="icon-only" name="log-out-outline" color="danger"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="asistencia-content">
+  <div class="asistencia-layout">
+
+    
+    <section class="hero">
+      <div class="hero-top">
+        <div class="hero-avatar">
+          <span class="hero-initials">
+            {{ (currentUser?.nombre || 'U')[0] }}{{ (currentUser?.apellido || 'S')[0] }}
+          </span>
+        </div>
+
+        <div class="hero-text">
+          <p class="hero-greeting">Hola,</p>
+          <h1 class="hero-title">
+            {{ currentUser?.nombre }} {{ currentUser?.apellido }}
+          </h1>
+          <p class="hero-role">
+            <ion-icon name="briefcase-outline"></ion-icon>
+            {{ currentUser?.rol === 'admin' ? 'Administrador' : 'Estudiante / Empleado' }}
+          </p>
+        </div>
+      </div>
+
+      <div class="hero-date-block">
+        <p class="hero-date-label">Hoy</p>
+        <p class="hero-date-value">{{ currentDate | date: 'fullDate' }}</p>
+      </div>
+
+      <div class="hero-status">
+        <div class="status-pill" [class.done]="yaRegistroEntrada">
+          <span class="status-label">Entrada</span>
+          <span class="status-value">{{ horaEntrada }}</span>
+        </div>
+        <div class="status-pill" [class.done]="yaRegistroSalida">
+          <span class="status-label">Salida</span>
+          <span class="status-value">{{ horaSalida }}</span>
+        </div>
+      </div>
+    </section>
+
+    
+    <section class="main-actions">
+      <button
+        class="big-action entrada"
+        [disabled]="yaRegistroEntrada"
+        (click)="registrarEntrada()"
+      >
+        <div class="action-icon">
+          <ion-icon name="log-in-outline"></ion-icon>
+        </div>
+        <div class="action-text">
+          <span class="action-title">Marcar entrada</span>
+          <span class="action-subtitle">
+            {{ yaRegistroEntrada ? 'Ya está registrada' : 'Registrar llegada de hoy' }}
+          </span>
+        </div>
+      </button>
+
+      <button
+        class="big-action salida"
+        [disabled]="!yaRegistroEntrada || yaRegistroSalida"
+        (click)="registrarSalida()"
+      >
+        <div class="action-icon">
+          <ion-icon name="log-out-outline"></ion-icon>
+        </div>
+        <div class="action-text">
+          <span class="action-title">Marcar salida</span>
+          <span class="action-subtitle">
+            {{
+              yaRegistroSalida
+                ? 'Ya está registrada'
+                : (!yaRegistroEntrada
+                    ? 'Primero marcá la entrada'
+                    : 'Registrar salida de hoy')
+            }}
+          </span>
+        </div>
+      </button>
+    </section>
+
+    
+    <section class="info-grid">
+      <div class="info-card">
+        <span class="info-label">DNI</span>
+        <span class="info-value">{{ currentUser?.dni }}</span>
+      </div>
+
+      <div class="info-card">
+        <span class="info-label">Horario</span>
+        <span class="info-value">
+          {{ currentUser?.hora_entrada }} — {{ currentUser?.hora_salida }}
+        </span>
+      </div>
+
+      <div class="info-card">
+        <span class="info-label">Asistencias del mes</span>
+        <span class="info-value">{{ totalAsistenciasMes }}</span>
+      </div>
+    </section>
+
+    
+    <section class="historial-cta">
+      <ion-button expand="block" fill="outline" routerLink="/historial" class="historial-btn">
+        <ion-icon slot="start" name="list-outline"></ion-icon>
+        Ver historial completo
+      </ion-button>
+    </section>
+
+  </div>
+</ion-content>

@@ -1,0 +1,245 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/panel-asistencia"></ion-back-button>
+    </ion-buttons>
+    <ion-title>
+      Registrar {{ tipo === 'entrada' ? 'Entrada' : 'Salida' }}
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="registro-content ion-padding">
+
+  <div class="progress-indicator">
+    <div
+      class="progress-step"
+      [class.active]="step === 'foto'"
+      [class.completed]="foto !== null">
+      <div class="step-number">
+        1
+      </div>
+      <div class="step-label">Foto</div>
+    </div>
+
+    <div class="progress-line" [class.completed]="foto !== null"></div>
+
+    <div
+      class="progress-step"
+      [class.active]="step === 'ubicacion'"
+      [class.completed]="ubicacion !== null && ubicacionValida">
+      <div class="step-number">
+        2
+      </div>
+      <div class="step-label">Ubicación</div>
+    </div>
+
+    <div
+      class="progress-line"
+      [class.completed]="ubicacion !== null && ubicacionValida">
+    </div>
+
+    <div
+      class="progress-step"
+      [class.active]="step === 'confirmacion'">
+      <div class="step-number">
+        3
+      </div>
+      <div class="step-label">Confirmar</div>
+    </div>
+  </div>
+
+  <!-- PASO 1: FOTO -->
+  <div *ngIf="step === 'foto'" class="step-content">
+    <ion-card class="info-card bordered">
+      <ion-card-header>
+        <ion-card-title>
+          <ion-icon name="camera-reverse-outline"></ion-icon>
+          Toma una foto
+        </ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p>
+          Captura una foto nítida para validar tu identidad al momento del registro.
+        </p>
+      </ion-card-content>
+    </ion-card>
+
+    <div class="foto-preview" *ngIf="foto">
+      <img [src]="foto" alt="Foto capturada">
+      <ion-button fill="clear" color="danger" (click)="foto = null">
+        <ion-icon name="close-circle-outline" slot="start"></ion-icon>
+        Tomar otra
+      </ion-button>
+    </div>
+
+    <div class="action-buttons">
+      <ion-button
+        expand="block"
+        size="large"
+        (click)="tomarFoto()"
+        [disabled]="loading">
+        <ion-spinner *ngIf="loading" slot="start"></ion-spinner>
+        <ion-icon *ngIf="!loading" name="camera-reverse-outline" slot="start"></ion-icon>
+        {{ foto ? 'Retomar foto' : 'Tomar foto' }}
+      </ion-button>
+
+      <ion-button
+        expand="block"
+        fill="outline"
+        (click)="cancelar()">
+        Cancelar
+      </ion-button>
+    </div>
+  </div>
+
+  <!-- PASO 2: UBICACION -->
+  <div *ngIf="step === 'ubicacion'" class="step-content">
+    <ion-card class="info-card bordered">
+      <ion-card-header>
+        <ion-card-title>
+          <ion-icon name="pin-outline"></ion-icon>
+          Verificar ubicación
+        </ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p>
+          Verificamos que estés dentro del área permitida para registrar tu asistencia.
+        </p>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card class="preview-card" *ngIf="foto">
+      <img [src]="foto" alt="Foto" class="preview-image">
+    </ion-card>
+
+    <ion-card *ngIf="ubicacion" class="info-card">
+      <ion-card-content>
+        <div class="ubicacion-info">
+          <ion-icon
+            [name]="ubicacionValida ? 'checkmark-done-circle-outline' : 'close-circle-outline'"
+            [color]="ubicacionValida ? 'success' : 'danger'"
+            class="status-icon">
+          </ion-icon>
+          <div>
+            <h3>{{ ubicacionValida ? 'Ubicación válida' : 'Fuera de rango' }}</h3>
+            <p *ngIf="!ubicacionValida">
+              Distancia al punto autorizado: {{ distancia.toFixed(0) }} metros
+            </p>
+            <p class="coords">
+              Lat: {{ ubicacion.latitude | number:'1.4-4' }}<br>
+              Lng: {{ ubicacion.longitude | number:'1.4-4' }}
+            </p>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <div class="action-buttons">
+      <ion-button
+        expand="block"
+        size="large"
+        color="primary"
+        (click)="obtenerUbicacion()"
+        *ngIf="!ubicacion">
+        <ion-icon name="locate-outline" slot="start"></ion-icon>
+        Obtener ubicación actual
+      </ion-button>
+
+      <ion-button
+        expand="block"
+        fill="outline"
+        (click)="retroceder()">
+        <ion-icon name="arrow-back-circle-outline" slot="start"></ion-icon>
+        Volver
+      </ion-button>
+    </div>
+  </div>
+
+  <!-- PASO 3: CONFIRMACIÓN -->
+  <div *ngIf="step === 'confirmacion'" class="step-content">
+    <ion-card class="info-card bordered success">
+      <ion-card-header>
+        <ion-card-title>
+          <ion-icon name="checkbox-outline"></ion-icon>
+          Revisión final
+        </ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p>Verifica los datos antes de confirmar el registro de tu asistencia.</p>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card class="preview-card">
+      <img [src]="foto" alt="Foto confirmación">
+    </ion-card>
+
+    <ion-card>
+      <ion-card-content>
+        <div class="resumen">
+          <div class="resumen-item">
+            <ion-icon name="albums-outline"></ion-icon>
+            <div>
+              <strong>Tipo de registro</strong>
+              <ion-badge [color]="tipo === 'entrada' ? 'primary' : 'success'">
+                {{ tipo === 'entrada' ? 'ENTRADA' : 'SALIDA' }}
+              </ion-badge>
+            </div>
+          </div>
+
+          <div class="resumen-item">
+            <ion-icon name="calendar-number-outline"></ion-icon>
+            <div>
+              <strong>Fecha</strong>
+              {{ Date.now() | date: 'fullDate' }}
+            </div>
+          </div>
+
+          <div class="resumen-item">
+            <ion-icon name="hourglass-outline"></ion-icon>
+            <div>
+              <strong>Hora</strong>
+              {{ Date.now() | date: 'shortTime' }}
+            </div>
+          </div>
+
+          <div class="resumen-item">
+            <ion-icon name="pin-outline" color="success"></ion-icon>
+            <div>
+              <strong>Ubicación</strong>
+              Verificada correctamente
+            </div>
+          </div>
+
+          <div class="resumen-item" *ngIf="turno">
+            <ion-icon name="sparkles-outline"></ion-icon>
+            <div>
+              <strong>Turno</strong>
+              {{ turno }}
+            </div>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <div class="action-buttons">
+      <ion-button
+        expand="block"
+        size="large"
+        color="success"
+        (click)="confirmarRegistro()">
+        <ion-icon name="checkbox-outline" slot="start"></ion-icon>
+        Confirmar registro
+      </ion-button>
+
+      <ion-button
+        expand="block"
+        fill="outline"
+        (click)="retroceder()">
+        <ion-icon name="arrow-back-circle-outline" slot="start"></ion-icon>
+        Volver
+      </ion-button>
+    </div>
+  </div>
+
+</ion-content>

@@ -1,0 +1,115 @@
+<ion-content [fullscreen]="true" class="login-content">
+  <div class="login-wrapper">
+
+    <!-- Barra superior con logo / nombre -->
+    <div class="brand-header">
+      <div class="brand-logo">
+        <img src="assets/logo-its.png" alt="ITS Cipolletti" />
+        <ion-icon name="school-outline"></ion-icon>
+      </div>
+      <div class="brand-text">
+        <span class="brand-name">Instituto Técnico Superior Cipolletti</span>
+        <span class="brand-tag">Sistema de Control de Asistencia</span>
+      </div>
+    </div>
+
+    <!-- Tarjeta principal -->
+    <div class="card-container">
+      <div class="card-header">
+
+        <h1 class="card-title">Iniciar sesión</h1>
+        <p class="card-subtitle">
+          Ingresa con tu cuenta para registrar tu asistencia diaria.
+        </p>
+      </div>
+
+      <!-- Formulario -->
+      <form [formGroup]="loginForm" (ngSubmit)="login()" class="login-form">
+
+        <!-- Email -->
+        <div class="input-group">
+          <label class="input-label">Correo</label>
+          <ion-item lines="none" class="input-item">
+            <ion-icon slot="start" name="at-outline" class="input-icon"></ion-icon>
+            <ion-input
+              type="email"
+              formControlName="email"
+              class="custom-input">
+            </ion-input>
+          </ion-item>
+          <div class="error-message"
+               *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched">
+            <ion-icon name="alert-circle-outline"></ion-icon>
+            <span>Ingresa un correo válido</span>
+          </div>
+        </div>
+
+        <!-- Password -->
+        <div class="input-group">
+          <label class="input-label">Contraseña</label>
+          <ion-item lines="none" class="input-item">
+            <ion-icon slot="start" name="key-outline" class="input-icon"></ion-icon>
+            <ion-input
+              [type]="showPassword ? 'text' : 'password'"
+              placeholder="Ingresa tu contraseña"
+              formControlName="password"
+              class="custom-input">
+            </ion-input>
+            <ion-icon
+              slot="end"
+              [name]="showPassword ? 'eye-off-outline' : 'eye-outline'"
+              class="toggle-password"
+              (click)="togglePassword()">
+            </ion-icon>
+          </ion-item>
+          <div class="error-message"
+               *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+            <ion-icon name="alert-circle-outline"></ion-icon>
+            <span>La contraseña es requerida</span>
+          </div>
+        </div>
+
+        <!-- Boton principal -->
+        <ion-button
+          expand="block"
+          class="login-button"
+          type="submit"
+          [disabled]="loginForm.invalid">
+          <ion-icon slot="start" name="enter-outline"></ion-icon>
+          Iniciar sesión
+        </ion-button>
+
+        <!-- Texto secundario -->
+        <div class="hint-text">
+          <ion-icon name="help-circle-outline"></ion-icon>
+          <span>Recuerda activar la ubicación del dispositivo</span>
+        </div>
+
+        <!-- Divider -->
+        <div class="divider">
+          <span>o</span>
+        </div>
+
+        <!-- Crear cuenta -->
+        <div class="register-section">
+          <p class="register-text">¿Todavía no tienes usuario?</p>
+          <ion-button
+            expand="block"
+            fill="outline"
+            routerLink="/register"
+            class="register-button">
+            <ion-icon slot="start" name="person-circle-outline"></ion-icon>
+            Crear cuenta
+          </ion-button>
+        </div>
+
+      </form>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer-section">
+      <p class="footer-text">Control de Asistencia · ITS Cipolletti</p>
+    </div>
+
+  </div>
+</ion-content>

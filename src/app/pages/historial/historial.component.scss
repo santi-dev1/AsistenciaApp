@@ -1,0 +1,190 @@
+.historial-content {
+  --background: #f1f5f9;
+
+  @media (prefers-color-scheme: dark) {
+    --background: #020617;
+  }
+}
+
+/* ESTADO VACÍO */
+.empty-state {
+  text-align: center;
+  margin-top: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+
+  h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ion-text-color);
+  }
+
+  p {
+    margin: 0;
+    font-size: 14px;
+    color: #64748b;
+
+    @media (prefers-color-scheme: dark) {
+      color: #9ca3af;
+    }
+  }
+
+  ion-button {
+    margin-top: 8px;
+  }
+}
+
+.empty-icon {
+  font-size: 56px;
+  color: var(--ion-color-primary);
+  margin-bottom: 4px;
+}
+
+/* LISTA DE ASISTENCIAS */
+.asistencias-list {
+  margin-top: 8px;
+}
+
+.asistencia-card {
+  margin-bottom: 16px;
+  border-radius: 18px;
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.12);
+
+  @media (prefers-color-scheme: dark) {
+    background: #020617;
+  }
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 14px 10px;
+  border-radius: 18px 18px 0 0;
+  border-bottom: 1px solid #e5e7eb;
+
+  &.entrada {
+    border-left: 4px solid #22c55e;
+  }
+
+  &.salida {
+    border-left: 4px solid #0ea5e9;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    border-bottom-color: #1e293b;
+  }
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  h3 {
+    margin: 0 0 2px;
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .fecha {
+    margin: 0;
+    font-size: 12px;
+    color: #64748b;
+
+    @media (prefers-color-scheme: dark) {
+      color: #9ca3af;
+    }
+  }
+}
+
+.tipo-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e0f2fe;
+
+  ion-icon {
+    font-size: 20px;
+    color: #0369a1;
+  }
+
+  .salida & {
+    background: #dcfce7;
+  }
+}
+
+.hora-badge {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* GRID DE INFORMACIÓN */
+ion-card-content {
+  padding: 10px 14px 14px;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 14px;
+}
+
+.info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+
+  ion-icon {
+    font-size: 20px;
+    margin-top: 2px;
+    color: var(--ion-color-primary);
+  }
+}
+
+.label {
+  font-size: 11px;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.value {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ion-text-color);
+}
+
+.coords {
+  font-family: monospace;
+  font-size: 12px;
+}
+
+/* FOTO */
+.foto-container {
+  margin-top: 12px;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.foto-thumb {
+  width: 96px;
+  height: 96px;
+  border-radius: 14px;
+  object-fit: cover;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.3);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+  &:active {
+    transform: scale(0.97);
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.25);
+  }
+}

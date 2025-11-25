@@ -1,0 +1,106 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/panel-asistencia"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Historial de Asistencias</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding historial-content">
+
+  <div *ngIf="asistencias.length === 0" class="empty-state">
+    <ion-icon name="calendar-number-outline" class="empty-icon"></ion-icon>
+    <h2>No hay registros</h2>
+    <p>Aún no tienes asistencias registradas.</p>
+    <ion-button fill="outline" routerLink="/panel-asistencia">
+      <ion-icon slot="start" name="enter-outline"></ion-icon>
+      Registrar asistencia
+    </ion-button>
+  </div>
+
+  <div *ngIf="asistencias.length > 0" class="asistencias-list">
+
+    <ion-card *ngFor="let asistencia of asistencias" class="asistencia-card">
+      <div class="card-header" [ngClass]="asistencia.tipo">
+        <div class="header-left">
+          <div class="tipo-icon">
+            <ion-icon
+              [name]="asistencia.tipo === 'entrada' ? 'enter-outline' : 'exit-outline'">
+            </ion-icon>
+          </div>
+          <div>
+            <h3>
+              {{ asistencia.tipo === 'entrada' ? 'Entrada' : 'Salida' }}
+            </h3>
+            <p class="fecha">
+              {{ asistencia.fecha | date: 'EEEE, d MMMM yyyy' }}
+            </p>
+          </div>
+        </div>
+        <ion-badge
+          [color]="asistencia.tipo === 'entrada' ? 'primary' : 'success'"
+          class="hora-badge">
+          {{ asistencia.hora }}
+        </ion-badge>
+      </div>
+
+      <ion-card-content>
+        <div class="info-grid">
+
+          <div class="info-item">
+            <ion-icon name="hourglass-outline"></ion-icon>
+            <div>
+              <span class="label">Turno</span>
+              <span class="value">{{ getTurnoLabel(asistencia.turno) }}</span>
+            </div>
+          </div>
+
+          <div class="info-item" *ngIf="asistencia.areaNombre">
+            <ion-icon name="pin-outline"></ion-icon>
+            <div>
+              <span class="label">Ubicación</span>
+              <span class="value">{{ asistencia.areaNombre }}</span>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <ion-icon name="compass-outline"></ion-icon>
+            <div>
+              <span class="label">Coordenadas</span>
+              <span class="value coords">
+                {{ asistencia.ubicacion.latitud | number:'1.4-4' }},
+                {{ asistencia.ubicacion.longitud | number:'1.4-4' }}
+              </span>
+            </div>
+          </div>
+
+          <div class="info-item" *ngIf="asistencia.validadaPorPoligono !== undefined">
+            <ion-icon
+              [name]="asistencia.validadaPorPoligono
+                        ? 'checkmark-done-circle-outline'
+                        : 'resize-outline'">
+            </ion-icon>
+            <div>
+              <span class="label">Validación</span>
+              <span class="value">
+                {{ asistencia.validadaPorPoligono ? 'Por área' : 'Por radio' }}
+              </span>
+            </div>
+          </div>
+
+        </div>
+
+        <div *ngIf="asistencia.foto" class="foto-container">
+          <img
+            [src]="asistencia.foto"
+            alt="Foto del registro"
+            (click)="verFoto(asistencia.foto)"
+            class="foto-thumb">
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+  </div>
+
+</ion-content>

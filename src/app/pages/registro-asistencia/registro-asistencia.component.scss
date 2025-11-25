@@ -1,0 +1,271 @@
+.registro-content {
+  --background: #f8fafc;
+
+  @media (prefers-color-scheme: dark) {
+    --background: #020617;
+  }
+}
+
+
+.progress-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 4px 24px;
+  margin-bottom: 8px;
+}
+
+.progress-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+
+  .step-number {
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    border: 2px solid #d1d5db;
+    background: #ffffff;
+    color: #6b7280;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+    transition: all 0.25s ease;
+  }
+
+  .step-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  &.active .step-number {
+    border-color: var(--ion-color-primary);
+    color: var(--ion-color-primary);
+  }
+
+  &.completed .step-number {
+    background: var(--ion-color-success);
+    border-color: var(--ion-color-success);
+    color: #ffffff;
+  }
+
+  &.completed .step-label {
+    color: var(--ion-color-success);
+  }
+}
+
+.progress-line {
+  flex: 1;
+  height: 2px;
+  background: #e5e7eb;
+  margin: 0 4px;
+  transition: background 0.25s ease;
+
+  &.completed {
+    background: var(--ion-color-success);
+  }
+}
+
+/* ===== ANIMACION DE CAMBIO DE PASO ===== */
+
+.step-content {
+  animation: fadeInUp 0.25s ease-out;
+}
+
+
+.info-card {
+  margin-bottom: 18px;
+
+  &.bordered {
+    border: 1px solid #d1fae5;
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06);
+  }
+
+  &.success {
+    border-color: #bbf7d0;
+  }
+
+  ion-card-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    font-weight: 700;
+
+    ion-icon {
+      font-size: 24px;
+      color: var(--ion-color-primary);
+    }
+  }
+
+  ion-card-content p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+
+    @media (prefers-color-scheme: dark) {
+      color: #9ca3af;
+    }
+  }
+}
+
+.preview-card {
+  margin-bottom: 18px;
+}
+
+/* FOTO */
+
+.foto-preview {
+  text-align: center;
+  margin-bottom: 20px;
+
+  img {
+    width: 100%;
+    max-width: 380px;
+    height: auto;
+    border-radius: 16px;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.25);
+    margin-bottom: 14px;
+  }
+}
+
+.preview-image {
+  width: 100%;
+  max-height: 220px;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+/* UBICACION */
+
+.ubicacion-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+
+  .status-icon {
+    font-size: 42px;
+    flex-shrink: 0;
+  }
+
+  h3 {
+    margin: 0 0 6px;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ion-text-color);
+  }
+
+  p {
+    margin: 4px 0;
+    font-size: 13px;
+    color: #64748b;
+
+    @media (prefers-color-scheme: dark) {
+      color: #9ca3af;
+    }
+  }
+
+  .coords {
+    margin-top: 8px;
+    font-size: 12px;
+    font-family: monospace;
+    background: #f1f5f9;
+    padding: 8px 10px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+
+    @media (prefers-color-scheme: dark) {
+      background: #020617;
+      border-color: #1e293b;
+    }
+  }
+}
+
+/* RESUMEN FINAL */
+
+.resumen {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.resumen-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  ion-icon {
+    font-size: 26px;
+    color: var(--ion-color-primary);
+    flex-shrink: 0;
+  }
+
+  div {
+    flex: 1;
+
+    strong {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #6b7280;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 2px;
+
+      @media (prefers-color-scheme: dark) {
+        color: #9ca3af;
+      }
+    }
+
+    span,
+    p {
+      font-size: 14px;
+      color: var(--ion-text-color);
+    }
+
+    ion-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 999px;
+    }
+  }
+}
+
+/* BOTONES */
+
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 20px;
+
+  ion-button {
+    --border-radius: 14px;
+    height: 52px;
+    font-weight: 600;
+    font-size: 15px;
+    text-transform: none;
+  }
+}
+
+/* ANIMACIÓN */
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

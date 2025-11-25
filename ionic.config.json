@@ -1,0 +1,7 @@
+{
+  "name": "control-asistencia-its",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
